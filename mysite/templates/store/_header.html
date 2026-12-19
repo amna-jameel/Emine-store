@@ -1,0 +1,73 @@
+<header>
+    <nav class="navbar">
+        <a href="{% url 'home' %}" class="logo">EMINE</a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+        </button>
+
+        <div class="nav-menu" id="primary-navigation">
+            <div class="nav-links">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'shop' %}">Shop</a>
+                <a href="{% url 'home' %}#about">Our Story</a>
+                <a href="{% url 'home' %}#reviews">Reviews</a>
+                <a href="{% url 'home' %}#contact">Contact</a>
+            </div>
+
+            <div class="nav-icons">
+                <a href="{% url 'shop' %}#product-search" aria-label="Search products">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="m16 16 4.5 4.5"></path>
+                    </svg>
+                </a>
+                <a href="{% url 'cart' %}" aria-label="Shopping bag">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M4.5 8h15l1 12h-17l1-12Z"></path>
+                        <path d="M9 9V6a3 3 0 0 1 6 0v3"></path>
+                    </svg>
+                    {% if cart_count %}<span class="bag-count">{{ cart_count }}</span>{% endif %}
+                </a>
+            </div>
+        </div>
+    </nav>
+</header>
+{% if messages %}
+<div class="flash-wrap">
+    {% for message in messages %}<div class="flash flash-{{ message.tags }}">{{ message }}</div>{% endfor %}
+</div>
+{% endif %}
+
+<script>
+    const navigationToggle = document.querySelector(".nav-toggle");
+    const navigationMenu = document.querySelector("#primary-navigation");
+    const navigationBar = document.querySelector(".navbar");
+
+    if (navigationToggle && navigationMenu && navigationBar) {
+        const closeNavigation = () => {
+            navigationToggle.setAttribute("aria-expanded", "false");
+            navigationToggle.setAttribute("aria-label", "Open navigation menu");
+            navigationBar.classList.remove("menu-open");
+        };
+
+        navigationToggle.addEventListener("click", () => {
+            const isExpanded = navigationToggle.getAttribute("aria-expanded") === "true";
+            navigationToggle.setAttribute("aria-expanded", String(!isExpanded));
+            navigationToggle.setAttribute("aria-label", isExpanded ? "Open navigation menu" : "Close navigation menu");
+            navigationBar.classList.toggle("menu-open", !isExpanded);
+        });
+
+        navigationMenu.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", closeNavigation);
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closeNavigation();
+            }
+        });
+    }
+</script>

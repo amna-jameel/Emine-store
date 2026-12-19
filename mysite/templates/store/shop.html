@@ -1,0 +1,258 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop All Products | EMINE</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+
+    <meta name="description" content="Explore the EMINE skincare collection, including cleansers, serums, moisturizers and sun protection.">
+
+    <link rel="stylesheet" href="{% static 'css/shop.css' %}">
+    <link rel="stylesheet" href="{% static 'css/extra.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    {% include 'store/_header.html' %}
+
+
+    <main>
+
+        <!-- BREADCRUMB -->
+
+        <div class="shop-breadcrumb">
+
+            <a href="{% url 'home' %}">Home</a>
+            <span>/</span>
+            <span>Shop</span>
+
+        </div>
+
+
+        <!-- SHOP SECTION -->
+
+        <section class="shop-section" id="shop-products">
+
+
+            <!-- SHOP HEADING -->
+
+            <div class="shop-heading">
+
+                <div>
+
+                    <h2>Shop All Products</h2>
+
+                    <span>
+                        Discover your skincare favourites.
+                    </span>
+
+                </div>
+
+                <div class="shop-count" id="product-count">
+                    Showing {{ products|length }} products
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="shop-search">
+
+                <input
+                    type="search"
+                    id="product-search"
+                    placeholder="Search skincare products..."
+                    aria-label="Search products"
+                >
+
+            </div>
+
+
+            <!-- CATEGORY FILTERS -->
+
+            <div class="shop-categories">
+
+                <button class="filter-btn active" data-filter="all">
+                    All Products
+                </button>
+
+                <button class="filter-btn" data-filter="cleanser">
+                    Cleansers
+                </button>
+
+                <button class="filter-btn" data-filter="serum">
+                    Serums
+                </button>
+
+                <button class="filter-btn" data-filter="moisturizer">
+                    Moisturizers
+                </button>
+
+                <button class="filter-btn" data-filter="sunscreen">
+                    Sun Protection
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCT GRID -->
+
+            <div class="shop-product-grid" id="all-products">
+                {% for p in products %}
+                <article class="shop-product-card" data-category="{{ p.category|lower }}">
+                    <div class="shop-product-image">
+                        {% if p.badge %}<span class="shop-badge">{{ p.badge }}</span>{% endif %}
+                        <a href="{% url 'product_detail' p.slug %}"><img src="{% static p.image %}" alt="{{ p.name }}"></a>
+                    </div>
+                    <div class="shop-product-info">
+                        <p class="shop-product-category">{{ p.category }}</p>
+                        <h3>{{ p.name }}</h3>
+                        <p class="shop-product-description">{{ p.description }}</p>
+                        <div class="shop-product-bottom"><strong>Rs. {{ p.price|floatformat:"0g" }}</strong></div>
+                        <a href="{% url 'product_detail' p.slug %}" class="shop-add-button">View Product</a>
+                        <form method="post" action="{% url 'cart_add' p.slug %}" class="quick-add">
+                            {% csrf_token %}
+                            <button type="submit">Add to Bag</button>
+                        </form>
+                    </div>
+                </article>
+                {% endfor %}
+
+            </div>
+
+            <p class="no-products" id="no-products" hidden>
+                No products found. Try another search.
+            </p>
+
+        </section>
+
+
+        <!-- BRAND MESSAGE -->
+
+        <section class="shop-message">
+
+            <p>YOUR SKINCARE, YOUR RITUAL</p>
+
+            <h2>Make Every Day a Little More Beautiful.</h2>
+
+            <a href="{% url 'home' %}#about">Discover Our Story</a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    {% include 'store/_footer.html' %}
+
+
+    <!-- FILTER & SEARCH JAVASCRIPT -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const filterButtons = document.querySelectorAll(".filter-btn");
+
+            const productCards = document.querySelectorAll(".shop-product-card");
+
+            const productCount = document.getElementById("product-count");
+
+            const searchInput = document.getElementById("product-search");
+
+            const noProducts = document.getElementById("no-products");
+
+            let activeFilter = "all";
+
+
+            function filterProducts() {
+
+                const searchValue = searchInput.value.toLowerCase().trim();
+
+                let visibleCount = 0;
+
+                productCards.forEach(card => {
+
+                    const category = card.dataset.category;
+
+                    const productName = card.querySelector("h3").textContent.toLowerCase();
+
+                    const productDescription = card.querySelector(".shop-product-description").textContent.toLowerCase();
+
+                    const matchesCategory =
+                        activeFilter === "all" || category === activeFilter;
+
+                    const matchesSearch =
+                        productName.includes(searchValue) ||
+                        productDescription.includes(searchValue);
+
+                    if (matchesCategory && matchesSearch) {
+
+                        card.style.display = "";
+
+                        visibleCount++;
+
+                    } else {
+
+                        card.style.display = "none";
+
+                    }
+
+                });
+
+
+                productCount.textContent =
+                    `Showing ${visibleCount} products`;
+
+                noProducts.hidden = visibleCount !== 0;
+
+            }
+
+
+            // CATEGORY FILTER
+
+            filterButtons.forEach(button => {
+
+                button.addEventListener("click", function () {
+
+                    activeFilter = this.dataset.filter;
+
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove("active");
+                    });
+
+                    this.classList.add("active");
+
+                    filterProducts();
+
+                });
+
+            });
+
+
+            // PRESELECT CATEGORY FROM ?category=
+            const preset = new URLSearchParams(window.location.search).get("category");
+            const presetBtn = preset && document.querySelector('.filter-btn[data-filter="' + preset + '"]');
+            if (presetBtn) { presetBtn.click(); }
+
+            // PRODUCT SEARCH
+
+            searchInput.addEventListener("input", filterProducts);
+
+
+        });
+
+    </script>
+
+</body>
+</html>

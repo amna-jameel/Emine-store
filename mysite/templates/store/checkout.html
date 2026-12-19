@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | EMINE</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+    <link rel="stylesheet" href="{% static 'css/extra.css' %}">
+</head>
+<body>
+    {% include 'store/_header.html' %}
+
+    <div class="cart-breadcrumb">
+        <a href="{% url 'home' %}">Home</a><span>/</span>
+        <a href="{% url 'cart' %}">Shopping Bag</a><span>/</span>
+        <span>Checkout</span>
+    </div>
+
+    <main class="cart-section">
+        <div class="cart-layout">
+
+            <form method="post" class="checkout-form" novalidate>
+                {% csrf_token %}
+                <h2>Delivery Details</h2>
+
+                {% if form.errors %}<div class="flash flash-error">Please correct the highlighted fields.</div>{% endif %}
+
+                <div class="field-grid">
+                    {% for field in form %}
+                    <div class="field {% if field.name in 'address notes' %}field-full{% endif %}{% if field.errors %} has-error{% endif %}">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+                        {{ field }}
+                        {% for e in field.errors %}<small class="error-text">{{ e }}</small>{% endfor %}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <h2>Payment Method</h2>
+                <label class="payment-option">
+                    <input type="radio" name="payment_method" value="COD" checked>
+                    <span><strong>Cash on Delivery</strong><br>Pay in cash when your order is delivered.</span>
+                </label>
+
+                <button type="submit" class="checkout-button place-order">PLACE ORDER</button>
+                <a href="{% url 'cart' %}" class="continue-shopping">← Back to Bag</a>
+            </form>
+
+            <aside class="order-summary">
+                <h2>Your Order</h2>
+                {% for item in items %}
+                <div class="mini-item">
+                    <img src="{% static item.image %}" alt="{{ item.name }}">
+                    <div><strong>{{ item.name }}</strong><small>Qty {{ item.quantity }}</small></div>
+                    <span>Rs. {{ item.line_total|floatformat:"0g" }}</span>
+                </div>
+                {% endfor %}
+                <div class="summary-divider"></div>
+                <div class="summary-line"><span>Subtotal</span><strong>Rs. {{ subtotal|floatformat:"0g" }}</strong></div>
+                <div class="summary-line"><span>Shipping</span><strong>Rs. {{ shipping|floatformat:"0g" }}</strong></div>
+                <div class="summary-divider"></div>
+                <div class="summary-total"><span>Total</span><strong>Rs. {{ total|floatformat:"0g" }}</strong></div>
+                <p class="shipping-note">Payment: Cash on Delivery</p>
+            </aside>
+
+        </div>
+    </main>
+
+    {% include 'store/_footer.html' %}
+</body>
+</html>

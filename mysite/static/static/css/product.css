@@ -1,0 +1,463 @@
+
+/* =====================================
+   EMINE - PRODUCT DETAILS PAGE
+   Olive & Champagne Theme
+===================================== */
+
+
+/* 1. DESIGN SYSTEM */
+
+:root {
+    --olive-dark: #333C2D;
+    --olive: #697456;
+    --sage: #A8A58A;
+    --champagne: #E4DDC9;
+    --ivory: #F8F5EC;
+    --text: #292B25;
+    --white: #FFFFFF;
+}
+
+
+/* 2. GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+
+/* 3. HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: var(--ivory);
+    border-bottom: 1px solid #e9e5da;
+}
+
+.navbar {
+    min-height: 85px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    color: var(--olive-dark);
+    font-family: Georgia, serif;
+    font-size: 31px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a,
+.nav-icons a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 12px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-icons a:hover {
+    color: var(--olive);
+}
+
+.nav-icons {
+    display: flex;
+    gap: 22px;
+}
+
+
+/* 4. BREADCRUMB */
+
+.product-breadcrumb {
+    padding: 22px 7%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #888;
+    border-bottom: 1px solid #e9e5da;
+}
+
+.product-breadcrumb a {
+    text-decoration: none;
+    color: var(--olive);
+    transition: color 0.3s ease;
+}
+
+.product-breadcrumb a:hover {
+    color: var(--olive-dark);
+}
+
+.product-breadcrumb span:last-child {
+    color: var(--text);
+}
+
+
+/* 5. PRODUCT DETAILS */
+
+.product-detail {
+    padding: 75px 9%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+}
+
+
+/* PRODUCT IMAGE */
+
+.product-image {
+    width: 100%;
+    height: 570px;
+    position: relative;
+    overflow: hidden;
+    background: var(--champagne);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.product-image:hover img {
+    transform: scale(1.04);
+}
+
+.product-badge {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 2;
+    background: var(--olive-dark);
+    color: var(--white);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    padding: 10px 14px;
+}
+
+
+/* PRODUCT INFORMATION */
+
+.product-info {
+    max-width: 520px;
+}
+
+.product-category {
+    color: var(--olive);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.product-info h1 {
+    color: var(--olive-dark);
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+
+/* PRICE */
+
+.product-price {
+    color: var(--olive-dark);
+    font-size: 23px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+
+/* DESCRIPTION */
+
+.product-description {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.product-divider {
+    height: 1px;
+    background: #e2ded2;
+    margin-bottom: 25px;
+}
+
+
+/* PRODUCT DETAILS TEXT */
+
+.product-label {
+    color: var(--olive-dark);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.product-extra {
+    color: #777;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+
+/* ADD TO BAG BUTTON */
+
+.add-cart-button {
+    display: block;
+    width: 100%;
+    background: var(--olive-dark);
+    color: var(--white);
+    padding: 17px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: background 0.3s ease;
+}
+
+.add-cart-button:hover {
+    background: var(--olive);
+}
+
+
+/* CONTINUE SHOPPING */
+
+.back-shop {
+    display: block;
+    text-align: center;
+    color: var(--olive-dark);
+    text-decoration: none;
+    font-size: 12px;
+    margin-top: 20px;
+    transition: color 0.3s ease;
+}
+
+.back-shop:hover {
+    color: var(--olive);
+}
+
+
+/* 6. FOOTER */
+
+footer {
+    background: var(--olive-dark);
+    color: var(--ivory);
+    padding: 65px 7% 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr;
+    gap: 40px;
+    padding-bottom: 45px;
+}
+
+.footer-brand h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.footer-brand p {
+    max-width: 260px;
+    color: #d2d4c9;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-links h3 {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.footer-links a,
+.footer-links p {
+    color: #d2d4c9;
+    font-size: 12px;
+    text-decoration: none;
+    line-height: 1.7;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--champagne);
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.footer-bottom p {
+    color: #c5c8bb;
+    font-size: 11px;
+}
+
+
+/* 11. TABLET RESPONSIVE */
+
+
+
+@media (max-width: 1024px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .product-detail {
+        padding: 60px 6%;
+        gap: 40px;
+    }
+
+    .product-image {
+        height: 470px;
+    }
+
+}
+
+
+/* 8. MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        min-height: 75px;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .nav-icons {
+        gap: 15px;
+    }
+
+    .product-detail {
+        grid-template-columns: 1fr;
+        padding: 40px 5% 60px;
+        gap: 35px;
+    }
+
+    .product-image {
+        height: 430px;
+    }
+
+    .product-info {
+        max-width: 100%;
+    }
+
+    .product-info h1 {
+        font-size: 38px;
+    }
+
+}
+
+
+/* 9. SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 10px;
+    }
+
+    .nav-icons a {
+        font-size: 11px;
+    }
+
+    .product-breadcrumb {
+        padding: 18px 5%;
+        font-size: 11px;
+        gap: 8px;
+    }
+
+    .product-image {
+        height: 340px;
+    }
+
+    .product-info h1 {
+        font-size: 33px;
+    }
+
+    .product-description {
+        font-size: 13px;
+    }
+
+    footer {
+        padding: 45px 5% 20px;
+    }
+
+}

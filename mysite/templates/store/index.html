@@ -1,0 +1,558 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EMINE | Premium Skincare</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+
+    <meta name="description" content="Discover EMINE skincare essentials for healthy, nourished and naturally glowing skin.">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/extra.css' %}">
+</head>
+
+<body>
+
+    <!-- =================================
+         1. HEADER / NAVIGATION
+    ================================== -->
+
+    {% include 'store/_header.html' %}
+
+
+    <main>
+
+        <!-- =================================
+             2. HERO SECTION
+        ================================== -->
+
+        <section class="hero">
+
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="{% static 'videos/hero.mp4' %}" type="video/mp4">
+            </video>
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <p>YOUR SKINCARE, YOUR RITUAL</p>
+
+                <h1>
+                    Care that feels<br>
+                    like a little luxury.
+                </h1>
+
+                <p>
+                    Discover simple skincare essentials for healthy,
+                    nourished and naturally glowing skin.
+                </p>
+
+                <a href="{% url 'shop' %}">Explore Collection</a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             3. WHY CHOOSE EMINE
+        ================================== -->
+
+        <section class="benefits">
+
+            <div class="section-heading">
+                <p>THE EMINE DIFFERENCE</p>
+                <h2>Care in Every Detail</h2>
+            </div>
+
+            <div class="benefit-grid">
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">✧</div>
+                    <h3>Thoughtful Care</h3>
+                    <p>
+                        Skincare essentials selected with your
+                        everyday routine in mind.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">❋</div>
+                    <h3>Quality Ingredients</h3>
+                    <p>
+                        Discover carefully selected ingredients
+                        for your skincare routine.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">♡</div>
+                    <h3>Everyday Comfort</h3>
+                    <p>
+                        Simple products that make daily
+                        skincare feel special.
+                    </p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">✦</div>
+                    <h3>Made for Your Routine</h3>
+                    <p>
+                        Find the essentials that fit naturally
+                        into your daily self-care.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             4. SHOP BY CATEGORY
+        ================================== -->
+
+        <section class="categories" id="categories">
+
+            <div class="section-heading">
+                <p>EXPLORE OUR COLLECTION</p>
+                <h2>Shop by Category</h2>
+                <span>Find your everyday skincare essentials.</span>
+            </div>
+
+            <div class="category-grid">
+
+                <a href="{% url 'shop' %}?category=cleanser" class="category-card">
+
+                    <img src="{% static 'images/cleanser.jpeg' %}"
+                         alt="Skincare cleanser">
+
+                    <div class="category-info">
+                        <h3>Cleansers</h3>
+                        <span>Explore Collection →</span>
+                    </div>
+
+                </a>
+
+
+                <a href="{% url 'shop' %}?category=serum" class="category-card">
+
+                    <img src="{% static 'images/serum.jpeg' %}"
+                         alt="Skincare serum">
+
+                    <div class="category-info">
+                        <h3>Serums</h3>
+                        <span>Explore Collection →</span>
+                    </div>
+
+                </a>
+
+
+                <a href="{% url 'shop' %}?category=moisturizer" class="category-card">
+
+                    <img src="{% static 'images/moisturizer.jpeg' %}"
+                         alt="Skincare moisturizer">
+
+                    <div class="category-info">
+                        <h3>Moisturizers</h3>
+                        <span>Explore Collection →</span>
+                    </div>
+
+                </a>
+
+
+                <a href="{% url 'shop' %}?category=sunscreen" class="category-card">
+
+                    <img src="{% static 'images/sunscreen.jpeg' %}"
+                         alt="Skincare sunscreen">
+
+                    <div class="category-info">
+                        <h3>Sun Protection</h3>
+                        <span>Explore Collection →</span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             5. BEST SELLING PRODUCTS
+        ================================== -->
+
+        <section class="products" id="products">
+
+            <div class="section-heading">
+                <p>OUR CUSTOMER FAVOURITES</p>
+                <h2>Our Best Sellers</h2>
+                <span>Everyday essentials worth discovering.</span>
+            </div>
+
+            <div class="product-grid">
+                {% for p in featured %}
+                <article class="product-card">
+                    <a href="{% url 'product_detail' p.slug %}" class="product-image">
+                        {% if p.badge %}<span class="sale-badge">{{ p.badge }}</span>{% endif %}
+                        <img src="{% static p.image %}" alt="{{ p.name }}">
+                    </a>
+                    <div class="product-info">
+                        <p class="product-category">{{ p.category }}</p>
+                        <h3><a href="{% url 'product_detail' p.slug %}">{{ p.name }}</a></h3>
+                        <p class="product-price">Rs. {{ p.price|floatformat:"0g" }}</p>
+                        <form method="post" action="{% url 'cart_add' p.slug %}">
+                            {% csrf_token %}
+                            <button type="submit" class="product-button">Add to Bag</button>
+                        </form>
+                    </div>
+                </article>
+                {% endfor %}
+
+            </div>
+
+            <a href="{% url 'shop' %}" class="view-all">
+                View All Products →
+            </a>
+
+        </section>
+
+
+        <!-- =================================
+             6. ABOUT EMINE / BRAND STORY
+        ================================== -->
+
+        <section class="about" id="about">
+
+            <div class="about-image">
+
+                 <video autoplay muted loop playsinline>
+        <source src="{% static 'videos/our-story.mp4' %}" type="video/mp4">
+    </video>
+
+            </div>
+
+            <div class="about-content">
+
+                <p>OUR STORY</p>
+
+                <h2>
+                    A little care<br>
+                    goes a long way.
+                </h2>
+
+                <p>
+                    At EMINE, we believe skincare should be more
+                    than just a routine. It should be a moment
+                    of care, comfort and confidence.
+
+                    Discover thoughtfully selected essentials
+                    that make everyday skincare feel special.
+                </p>
+
+                <a href="{% url 'shop' %}">Discover EMINE</a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             7. FEATURED PRODUCT
+        ================================== -->
+
+        <section class="featured-product">
+
+            <div class="featured-image">
+
+                <img src="{% static 'images/serum.jpeg' %}"
+                     alt="Featured EMINE serum">
+
+            </div>
+
+            <div class="featured-content">
+
+                <p>THE DAILY ESSENTIAL</p>
+
+                <h2>
+                    A Drop of<br>
+                    Everyday Care.
+                </h2>
+
+                <p>
+                    Meet your new skincare favourite.
+                    Explore our featured serum and add
+                    a little care to your daily routine.
+                </p>
+
+                <h3>Vitamin C Serum</h3>
+
+                <p class="featured-price">Rs. 1,850</p>
+
+                <a href="{% url 'product_detail' featured_serum.slug %}">Shop This Product</a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             8. CUSTOMER REVIEWS
+        ================================== -->
+
+        <section class="reviews" id="reviews">
+
+            <div class="section-heading">
+
+                <p>REAL WORDS, REAL EXPERIENCES</p>
+
+                <h2>Love from Our Customers</h2>
+
+                <span>What people say about their EMINE experience.</span>
+
+            </div>
+
+            <div class="review-controls">
+                <button class="review-scroll" type="button" data-direction="previous" aria-label="Scroll to previous reviews">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"></path></svg>
+                </button>
+                <button class="review-scroll" type="button" data-direction="next" aria-label="Scroll to more reviews">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"></path></svg>
+                </button>
+            </div>
+
+            <div class="review-track" role="region" aria-roledescription="carousel" aria-label="Customer reviews">
+
+                <article class="review-card">
+
+                    <div class="stars">★★★★★</div>
+
+                    <p>
+                        "I love how simple and elegant the products
+                        look. They make my daily skincare routine
+                        feel special."
+                    </p>
+
+                    <h3>Sarah K.</h3>
+                    <span>EMINE Customer</span>
+
+                </article>
+
+
+                <article class="review-card">
+
+                    <div class="stars">★★★★★</div>
+
+                    <p>
+                        "Beautiful packaging and a lovely shopping
+                        experience. Looking forward to exploring
+                        more products."
+                    </p>
+
+                    <h3>Ayesha M.</h3>
+                    <span>EMINE Customer</span>
+
+                </article>
+
+
+                <article class="review-card">
+
+                    <div class="stars">★★★★★</div>
+
+                    <p>
+                        "The website is easy to explore and the
+                        product collection looks amazing.
+                        Such a beautiful brand concept!"
+                    </p>
+
+                    <h3>Hira A.</h3>
+                    <span>EMINE Customer</span>
+
+                </article>
+
+                <article class="review-card">
+
+                    <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+
+                    <p>
+                        "The cleanser feels gentle and leaves my skin
+                        fresh. It has become an easy part of my
+                        morning routine."
+                    </p>
+
+                    <h3>Mariam A.</h3>
+                    <span>EMINE Customer</span>
+
+                </article>
+
+                <article class="review-card">
+
+                    <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+
+                    <p>
+                        "I found exactly what I needed and the
+                        shopping experience was simple from start
+                        to finish."
+                    </p>
+
+                    <h3>Zara H.</h3>
+                    <span>EMINE Customer</span>
+
+                </article>
+
+                <article class="review-card">
+
+                    <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+
+                    <p>
+                        "Lovely products and a thoughtful feel.
+                        I am enjoying adding these essentials to
+                        my daily care."
+                    </p>
+
+                    <h3>Nina R.</h3>
+                    <span>EMINE Customer</span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             9. NEWSLETTER
+        ================================== -->
+
+        <section class="newsletter">
+
+            <div class="newsletter-content">
+
+                <p>STAY CONNECTED WITH EMINE</p>
+
+                <h2>A little care in your inbox.</h2>
+
+                <span>
+                    Subscribe for product updates, new arrivals
+                    and skincare inspiration.
+                </span>
+
+                <form action="#" method="get" onsubmit="event.preventDefault(); this.reset(); this.querySelector('button').textContent='Subscribed ✓';">
+
+                    <input
+                        type="email"
+                        placeholder="Enter your email address"
+                        aria-label="Email address"
+                        required
+                    >
+
+                    <button type="submit">
+                        Subscribe
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================
+         10. FOOTER
+    ================================== -->
+
+    <footer id="contact">
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <h2>EMINE</h2>
+
+                <p>
+                    Everyday skincare, thoughtfully chosen.
+                    Make every day a little more beautiful.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Explore</h3>
+
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'shop' %}">Shop</a>
+                <a href="{% url 'home' %}#about">Our Story</a>
+                <a href="{% url 'home' %}#reviews">Reviews</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Customer Care</h3>
+
+                <a href="#contact">Contact Us</a>
+                <a href="#contact">Shipping Information</a>
+                <a href="#contact">Return Policy</a>
+                <a href="#contact">FAQs</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Get in Touch</h3>
+
+                <p>Email: hello@emine.com</p>
+                <p>Pakistan</p>
+
+                <div class="social-links">
+                    <a href="#">Instagram</a>
+                    <a href="#">Facebook</a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>© 2026 EMINE. All rights reserved.</p>
+
+            <p>Designed with care.</p>
+
+        </div>
+
+    </footer>
+
+    <script>
+        const reviewTrack = document.querySelector(".review-track");
+
+        if (reviewTrack) {
+            document.querySelectorAll(".review-scroll").forEach(button => {
+                button.addEventListener("click", () => {
+                    const firstCard = reviewTrack.querySelector(".review-card");
+                    const gap = parseFloat(getComputedStyle(reviewTrack).gap) || 0;
+                    const distance = firstCard ? firstCard.getBoundingClientRect().width + gap : reviewTrack.clientWidth;
+                    const direction = button.dataset.direction === "next" ? 1 : -1;
+
+                    reviewTrack.scrollBy({ left: distance * direction, behavior: "smooth" });
+                });
+            });
+        }
+    </script>
+
+</body>
+</html>

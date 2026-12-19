@@ -1,0 +1,130 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Shopping Bag | EMINE</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+    <link rel="stylesheet" href="{% static 'css/extra.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    {% include 'store/_header.html' %}
+
+
+    <!-- BREADCRUMB -->
+
+    <div class="cart-breadcrumb">
+
+        <a href="{% url 'home' %}">Home</a>
+        <span>/</span>
+        <span>Shopping Bag</span>
+
+    </div>
+
+
+    <!-- CART SECTION -->
+
+    <main class="cart-section">
+
+        {% if items %}
+        <div class="cart-heading">
+            <div>
+                <p>YOUR SELECTION</p>
+                <h2>Your Shopping Bag</h2>
+            </div>
+            <span>{{ item_count }} Item{{ item_count|pluralize }}</span>
+        </div>
+
+        <div class="cart-layout">
+
+            <section class="cart-items">
+                {% for item in items %}
+                <article class="cart-item">
+                    <div class="cart-item-image">
+                        <a href="{% url 'product_detail' item.slug %}"><img src="{% static item.image %}" alt="{{ item.name }}"></a>
+                    </div>
+
+                    <div class="cart-item-details">
+                        <p class="item-category">{{ item.category }}</p>
+                        <h3><a href="{% url 'product_detail' item.slug %}">{{ item.name }}</a></h3>
+                        <p class="item-description">{{ item.description }}</p>
+                        <div class="item-price">Rs. {{ item.price|floatformat:"0g" }}</div>
+
+                        <div class="item-actions">
+                            <form method="post" action="{% url 'cart_update' item.slug %}" class="qty-form">
+                                {% csrf_token %}
+                                <div class="quantity-control">
+                                    <button type="submit" name="quantity" value="{{ item.quantity|add:'-1' }}" aria-label="Decrease quantity">−</button>
+                                    <input type="number" value="{{ item.quantity }}" min="1" max="{{ max_qty }}" readonly aria-label="Quantity">
+                                    <button type="submit" name="quantity" value="{{ item.quantity|add:'1' }}" aria-label="Increase quantity" {% if item.quantity >= max_qty %}disabled{% endif %}>+</button>
+                                </div>
+                            </form>
+
+                            <form method="post" action="{% url 'cart_remove' item.slug %}">
+                                {% csrf_token %}
+                                <button class="remove-item" type="submit">Remove</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="cart-item-total">Rs. {{ item.line_total|floatformat:"0g" }}</div>
+                </article>
+                {% endfor %}
+
+                <a href="{% url 'shop' %}" class="continue-shopping">← Continue Shopping</a>
+            </section>
+
+            <aside class="order-summary">
+                <h2>Order Summary</h2>
+                <div class="summary-line"><span>Subtotal</span><strong>Rs. {{ subtotal|floatformat:"0g" }}</strong></div>
+                <div class="summary-line"><span>Shipping</span><strong>Rs. {{ shipping|floatformat:"0g" }}</strong></div>
+                <div class="summary-divider"></div>
+                <div class="summary-total"><span>Total</span><strong>Rs. {{ total|floatformat:"0g" }}</strong></div>
+                <p class="shipping-note">Pay with Cash on Delivery when your order arrives.</p>
+                <a href="{% url 'checkout' %}" class="checkout-button">PROCEED TO CHECKOUT</a>
+                <div class="secure-note"><span>✓</span><p>Secure and convenient checkout</p></div>
+            </aside>
+        </div>
+
+        {% else %}
+        <div class="empty-bag">
+            <p>YOUR SELECTION</p>
+            <h2>Your bag is empty</h2>
+            <span>Discover your everyday skincare essentials.</span>
+            <a href="{% url 'shop' %}" class="checkout-button">START SHOPPING</a>
+        </div>
+        {% endif %}
+
+    </main>
+
+
+    <!-- BRAND MESSAGE -->
+
+    <section class="cart-message">
+
+        <p>THE EMINE EXPERIENCE</p>
+
+        <h2>Thoughtful Care, Every Day.</h2>
+
+        <a href="{% url 'shop' %}">Explore Collection</a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    {% include 'store/_footer.html' %}
+
+</body>
+</html>

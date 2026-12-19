@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | EMINE</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+    <link rel="stylesheet" href="{% static 'css/extra.css' %}">
+</head>
+<body>
+    {% include 'store/_header.html' %}
+
+    <main class="cart-section">
+        <div class="cart-layout">
+
+            <section class="confirm-card">
+                <p class="confirmation-eyebrow">ORDER RECEIVED</p>
+                <h1 class="confirmation-title">Thank you, {{ order.full_name }}.</h1>
+                <p class="confirmation-message">Your order {{ order.order_number }} has been placed.</p>
+                <h2>Order Details</h2>
+                <p class="confirm-meta">
+                    <span>Order number: <strong>{{ order.order_number }}</strong></span>
+                    <span>Placed: {{ order.created_at|date:"j M Y, g:i A" }}</span>
+                    <span>Status: {{ order.get_status_display }}</span>
+                </p>
+
+                {% for item in order.items.all %}
+                <div class="mini-item">
+                    <img src="{% static item.image %}" alt="{{ item.product_name }}">
+                    <div><strong>{{ item.product_name }}</strong><small>Qty {{ item.quantity }} × Rs. {{ item.unit_price|floatformat:"0g" }}</small></div>
+                    <span>Rs. {{ item.line_total|floatformat:"0g" }}</span>
+                </div>
+                {% endfor %}
+
+                <h3>Delivery Address</h3>
+                <p class="confirm-address">
+                    {{ order.full_name }}<br>
+                    {{ order.address }}<br>
+                    {{ order.city }}{% if order.postal_code %}, {{ order.postal_code }}{% endif %}<br>
+                    {{ order.phone }}{% if order.email %}<br>{{ order.email }}{% endif %}
+                </p>
+                {% if order.notes %}<h3>Notes</h3><p class="confirm-address">{{ order.notes }}</p>{% endif %}
+            </section>
+
+            <aside class="order-summary">
+                <h2>Payment Summary</h2>
+                <div class="summary-line"><span>Subtotal</span><strong>Rs. {{ order.subtotal|floatformat:"0g" }}</strong></div>
+                <div class="summary-line"><span>Shipping</span><strong>Rs. {{ order.shipping|floatformat:"0g" }}</strong></div>
+                <div class="summary-divider"></div>
+                <div class="summary-total"><span>Total</span><strong>Rs. {{ order.total|floatformat:"0g" }}</strong></div>
+                <p class="shipping-note">{{ order.get_payment_method_display }}: please keep Rs. {{ order.total|floatformat:"0g" }} ready at delivery.</p>
+                <a href="{% url 'shop' %}" class="checkout-button">CONTINUE SHOPPING</a>
+            </aside>
+
+        </div>
+    </main>
+
+    {% include 'store/_footer.html' %}
+</body>
+</html>

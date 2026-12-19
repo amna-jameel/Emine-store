@@ -1,0 +1,117 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ product.name }} | EMINE</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+
+    <link rel="stylesheet" href="{% static 'css/product.css' %}">
+    <link rel="stylesheet" href="{% static 'css/extra.css' %}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    {% include 'store/_header.html' %}
+
+
+    <!-- BREADCRUMB -->
+
+    <div class="product-breadcrumb">
+        <a href="{% url 'home' %}">Home</a>
+        <span>/</span>
+        <a href="{% url 'shop' %}">Shop</a>
+        <span>/</span>
+        <span>{{ product.name }}</span>
+    </div>
+
+
+    <!-- PRODUCT DETAILS -->
+
+    <main class="product-detail">
+
+        <div class="product-image">
+
+            {% if product.badge %}
+                <span class="product-badge">{{ product.badge }}</span>
+            {% endif %}
+
+            <img src="{% static product.image %}"
+                 alt="{{ product.name }}">
+
+        </div>
+
+
+        <div class="product-info">
+
+            <p class="product-category">
+                {{ product.category }}
+            </p>
+
+            <h1>{{ product.name }}</h1>
+
+            <div class="product-price">
+                Rs. {{ product.price|floatformat:"0g" }}
+            </div>
+
+            <p class="product-description">
+                {{ product.description }}
+            </p>
+
+            <div class="product-divider"></div>
+
+            <p class="product-label">Product Details</p>
+
+            <p class="product-extra">
+                Thoughtfully selected skincare for your
+                everyday self-care ritual. Make every day
+                a little more beautiful with EMINE.
+            </p>
+
+            <form method="post" action="{% url 'cart_add' product.slug %}" class="add-form">
+                {% csrf_token %}
+                <label for="qty">Quantity</label>
+                <select name="quantity" id="qty">
+                    {% for n in "1234567890" %}{% if forloop.counter <= max_qty %}<option value="{{ forloop.counter }}">{{ forloop.counter }}</option>{% endif %}{% endfor %}
+                </select>
+                <button type="submit" class="add-cart-button">ADD TO BAG</button>
+                <button type="submit" name="buy_now" value="1" class="buy-now-button">BUY NOW</button>
+            </form>
+
+            <a href="{% url 'shop' %}" class="back-shop">
+                Continue Shopping
+            </a>
+
+        </div>
+
+    </main>
+
+    {% if related %}
+    <section class="related">
+        <h2>You May Also Like</h2>
+        <div class="related-grid">
+            {% for r in related %}
+            <a href="{% url 'product_detail' r.slug %}" class="related-card">
+                <img src="{% static r.image %}" alt="{{ r.name }}">
+                <h3>{{ r.name }}</h3>
+                <span>Rs. {{ r.price|floatformat:"0g" }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+
+    <!-- FOOTER -->
+
+    {% include 'store/_footer.html' %}
+
+</body>
+</html>
